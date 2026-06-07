@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Room Lookbook — Coastal Refresh</title>
+<style>
+  :root{
+    --sand:#e9e1d3; --sand-deep:#d8cbb4; --linen:#f6f1e7;
+    --ink:#2b2f33; --slate:#4a5560; --denim:#5b7693; --denim-deep:#3d5670;
+    --sea:#8fb0bd; --oat:#cabd9f; --white:#ffffff; --line:#cdbfa6;
+    --shadow:0 8px 30px rgba(60,70,80,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Georgia","Iowan Old Style",serif;
+    color:var(--ink); background:var(--linen);
+    line-height:1.6; font-size:16px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  .sans{font-family:"Helvetica Neue",Arial,sans-serif}
+  /* Cover */
+  .cover{
+    background:linear-gradient(180deg,#cdd9dd 0%, #dfe3da 45%, var(--linen) 100%);
+    padding:70px 22px 54px; text-align:center; border-bottom:1px solid var(--line);
+  }
+  .kicker{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:.32em;
+    text-transform:uppercase;font-size:12px;color:var(--denim-deep);margin-bottom:18px}
+  .cover h1{font-size:42px;line-height:1.1;margin:0 0 14px;font-weight:normal;color:var(--ink)}
+  .cover p{max-width:620px;margin:0 auto;color:var(--slate);font-size:17px}
+  .meta{margin-top:26px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;
+    letter-spacing:.05em;color:var(--slate)}
+  /* Sections */
+  section{padding:44px 0;border-bottom:1px solid #e4dccc}
+  h2{font-size:27px;font-weight:normal;margin:0 0 6px;color:var(--denim-deep)}
+  h2 .num{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.2em;
+    color:var(--oat);display:block;margin-bottom:8px;text-transform:uppercase}
+  .lead{color:var(--slate);margin:0 0 26px;font-size:16.5px}
+  /* Palette swatches */
+  .palette{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+  .sw{flex:1 1 120px;min-width:120px;border-radius:10px;overflow:hidden;
+    box-shadow:var(--shadow);background:var(--white)}
+  .chip{height:70px}
+  .sw span{display:block;padding:9px 12px;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.04em;color:var(--slate)}
+  .sw b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px;font-weight:600}
+  /* Product cards */
+  .card{background:var(--white);border:1px solid #e7ddc9;border-radius:14px;
+    padding:24px 26px;margin-bottom:20px;box-shadow:var(--shadow)}
+  .card.pick{border:1.5px solid var(--denim);position:relative}
+  .badge{position:absolute;top:-12px;left:22px;background:var(--denim);color:#fff;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;padding:5px 12px;border-radius:20px}
+  .card h3{margin:0 0 3px;font-size:21px;font-weight:normal}
+  .card h3 a{color:var(--denim-deep);text-decoration:none;border-bottom:1px solid #c9d6df}
+  .card h3 a:hover{border-color:var(--denim)}
+  .brand{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--oat);margin-bottom:12px}
+  .specs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+  .spec{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;background:var(--sand);
+    color:var(--slate);padding:5px 11px;border-radius:20px}
+  .spec b{color:var(--ink)}
+  .why{margin:8px 0 0;color:var(--slate)}
+  .price{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13.5px;color:var(--denim-deep);
+    margin-top:12px;font-weight:600}
+  /* depth bar */
+  .depthrow{display:flex;align-items:center;gap:12px;margin:10px 0;font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px}
+  .depthrow .lab{flex:0 0 190px;color:var(--slate)}
+  .bar{flex:1;background:var(--sand);border-radius:8px;height:20px;position:relative;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--sea),var(--denim))}
+  .depthrow .val{flex:0 0 56px;text-align:right;color:var(--ink);font-weight:600}
+  /* layout diagram */
+  .diagram{width:100%;height:auto;background:var(--white);border-radius:14px;
+    box-shadow:var(--shadow);border:1px solid #e7ddc9;display:block;margin-top:6px}
+  /* budget table */
+  table{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #ece3d2}
+  th{background:var(--sand-deep);color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  td.r,th.r{text-align:right}
+  tr:last-child td{border-bottom:none}
+  tfoot td{font-weight:700;background:var(--sand)}
+  ul.clean{list-style:none;padding:0;margin:14px 0 0}
+  ul.clean li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed #e1d8c6;color:var(--slate)}
+  ul.clean li:before{content:"\2713";position:absolute;left:4px;top:9px;color:var(--denim);font-weight:bold}
+  ul.clean li b{color:var(--ink)}
+  .note{background:#eef2ee;border-left:3px solid var(--sea);padding:14px 18px;border-radius:8px;
+    color:var(--slate);font-size:15px;margin-top:20px}
+  footer{padding:34px 22px 60px;text-align:center;color:var(--slate);font-size:13px;
+    font-family:"Helvetica Neue",Arial,sans-serif}
+  footer a{color:var(--denim-deep)}
+  @media print{
+    body{background:#fff;font-size:12.5px}
+    .card,.sw,table,.diagram{box-shadow:none}
+    section{padding:24px 0}
+    .cover{padding:40px 0 28px}
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Interior Design Lookbook</div>
+  <h1>The Family Room,<br>Refreshed for the Shore</h1>
+  <p>A coastal-classic plan for your oceanfront family room — big, sink-in couches, a warmer cocktail table, and quieter chairs that let the view do the talking. Built for everyday living with two Bernese Mountain Dogs.</p>
+  <div class="meta">PREPARED FOR RON &amp; COLLEEN &nbsp;•&nbsp; 18&prime; &times; 18&prime; ROOM &nbsp;•&nbsp; JUNE 2026</div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2><span class="num">The Vision</span>Keep the comfort, warm it up, clear the view</h2>
+  <p class="lead">Your bones are perfect: white shiplap, vaulted ceilings, and ocean light from three sides. The plan keeps your generous U-shaped seating and your blue-and-sand palette, and makes three high-impact moves.</p>
+  <ul class="clean">
+    <li><b>Go deeper &amp; washable on the sofas.</b> Bigger sink-in seats in slipcovered performance fabric so you can pile on with the dogs and pop the covers off to clean.</li>
+    <li><b>Swap the marble-and-chrome cocktail table for warm wood.</b> The single most modernizing change — softer, more beachy, and far kinder to two big dogs circling it.</li>
+    <li><b>Quiet the chairs and aim them at the water.</b> Replace the busy stripes with calm swivels so nothing competes with the ocean.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">Palette &amp; Materials</span>Sand, sea &amp; denim</h2>
+  <p class="lead">Working with what you already love — warming the cool grays toward oatmeal, and grounding the blues with natural wood and woven texture.</p>
+  <div class="palette">
+    <div class="sw"><div class="chip" style="background:#f6f1e7"></div><span><b>Linen White</b>shiplap / trim</span></div>
+    <div class="sw"><div class="chip" style="background:#cabd9f"></div><span><b>Oat / Flax</b>sofa upholstery</span></div>
+    <div class="sw"><div class="chip" style="background:#5b7693"></div><span><b>Denim Blue</b>accents / chairs</span></div>
+    <div class="sw"><div class="chip" style="background:#8fb0bd"></div><span><b>Sea Glass</b>pillows / art</span></div>
+    <div class="sw"><div class="chip" style="background:#b08968"></div><span><b>Weathered Oak</b>cocktail table</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01 — The Sofas</span>Big, deep, and washable</h2>
+  <p class="lead">Keep the U facing the fireplace/TV. Move to slipcovered, down-blend, performance-fabric sofas in oatmeal/flax — deeper seats for lounging with the dogs, covers that come off to wash.</p>
+
+  <div class="card pick">
+    <div class="badge">Top Pick</div>
+    <div class="brand">Serena &amp; Lily</div>
+    <h3><a href="https://www.serenaandlily.com/products/sundial-luxury-depth-sofa/785120">Sundial Luxury Depth Sofa — Slipcovered</a></h3>
+    <div class="specs">
+      <span class="spec"><b>~26&Prime;</b> seat depth</span>
+      <span class="spec">Washable slipcover</span>
+      <span class="spec">Down-blend cushions</span>
+      <span class="spec">8-way hand-tied</span>
+    </div>
+    <p class="why">Deep enough to tuck your legs up with a Berner beside you, but still easy to sit normally with feet on the floor. Slipcovers in a performance oatmeal are the everyday-with-dogs sweet spot. Order two for the facing-sofa layout.</p>
+    <div class="price">Approx. $3,400 – $4,600 each &nbsp;·&nbsp; verify current pricing &amp; performance fabric upgrade</div>
+  </div>
+
+  <div class="card">
+    <div class="brand">Serena &amp; Lily</div>
+    <h3><a href="https://www.serenaandlily.com/products/haven-sofa/1312659">Haven Comfort Arm Sofa</a></h3>
+    <div class="specs">
+      <span class="spec"><b>27.5&Prime;</b> seat depth</span>
+      <span class="spec">Softest lounge</span>
+      <span class="spec">Made in NC</span>
+    </div>
+    <p class="why">The easiest in the line to melt into — a touch deeper and softer than the Sundial. Choose this if movie-night sprawling is the priority over upright sitting.</p>
+    <div class="price">Approx. $3,200 – $4,400 each</div>
+  </div>
+
+  <div class="card">
+    <div class="brand">RH (Restoration Hardware)</div>
+    <h3><a href="https://rh.com/us/en/cloud-sofa">The Cloud Sofa — Slipcovered</a></h3>
+    <div class="specs">
+      <span class="spec"><b>34&Prime;</b> standard seat</span>
+      <span class="spec"><b>48&Prime;</b> Luxe Depth</span>
+      <span class="spec">Feather/down + foam</span>
+    </div>
+    <p class="why">The ultimate sink-in piece. I recommend the <b>34&Prime; standard</b> here — deep enough to curl up with a dog, still usable for everyday sitting. The 48&Prime; Luxe is essentially a daybed (amazing for naps, but feet won't reach the floor upright).</p>
+    <div class="price">Approx. $6,000 – $12,000+ depending on size &amp; fabric</div>
+  </div>
+
+  <p class="sans" style="font-size:14px;color:var(--slate);margin-top:24px;margin-bottom:6px"><b>How deep is deep? Seat-depth at a glance</b></p>
+  <div class="depthrow"><div class="lab">Standard sofa</div><div class="bar"><div class="fill" style="width:46%"></div></div><div class="val">~23&Prime;</div></div>
+  <div class="depthrow"><div class="lab">Sundial Luxury Depth</div><div class="bar"><div class="fill" style="width:54%"></div></div><div class="val">~26&Prime;</div></div>
+  <div class="depthrow"><div class="lab">Haven</div><div class="bar"><div class="fill" style="width:57%"></div></div><div class="val">27.5&Prime;</div></div>
+  <div class="depthrow"><div class="lab">RH Cloud — standard</div><div class="bar"><div class="fill" style="width:71%"></div></div><div class="val">34&Prime;</div></div>
+  <div class="depthrow"><div class="lab">RH Cloud — Luxe</div><div class="bar"><div class="fill" style="width:100%"></div></div><div class="val">48&Prime;</div></div>
+  <div class="note">Deeper seats need good lumbar/back pillows so shorter family members aren&rsquo;t swallowed by the couch — plan for a couple of firm back cushions per sofa.</div>
+</section>
+
+<section>
+  <h2><span class="num">02 — The Cocktail Table</span>Warm wood, soft edges</h2>
+  <p class="lead">Your highest-impact swap. Trade the cold marble-and-chrome for warm wood at a similar generous scale (~48–54&Prime; square). Instantly modernizes the room and is far more forgiving with two big dogs.</p>
+
+  <div class="card pick">
+    <div class="badge">Top Pick</div>
+    <div class="brand">Serena &amp; Lily</div>
+    <h3><a href="https://www.serenaandlily.com/category/living-furniture-side-coffee">Dockside Cocktail Table with Ottomans</a></h3>
+    <div class="specs">
+      <span class="spec"><b>38&Prime;</b> square warm oak</span>
+      <span class="spec">4 tuck-under ottomans</span>
+      <span class="spec">Soft edges</span>
+    </div>
+    <p class="why">Warm oak with four upholstered ottomans that tuck underneath — extra seating when company comes, no sharp corners, and a relaxed beach-house look. Perfect for a dog-and-kid household.</p>
+    <div class="price">Approx. $2,000 – $2,900</div>
+  </div>
+
+  <div class="card">
+    <div class="brand">Arhaus</div>
+    <h3><a href="https://www.arhaus.com/products/ubud-coffee-table">Ubud Coffee Table — Reclaimed Teak</a></h3>
+    <div class="specs">
+      <span class="spec">Reclaimed teak</span>
+      <span class="spec">Organic, weathered</span>
+      <span class="spec">Statement grain</span>
+    </div>
+    <p class="why">If you want a wood statement piece with character — knots, grain, and weathered texture that reads coastal and one-of-a-kind.</p>
+    <div class="price">Approx. $1,800 – $2,800</div>
+  </div>
+
+  <div class="note">Most dog-proof option of all: a large square <b>woven/raffia or upholstered ottoman</b> with a tray on top — soft on every side, doubles as a footrest and extra seat.</div>
+</section>
+
+<section>
+  <h2><span class="num">03 — The Chairs</span>Calm swivels, aimed at the water</h2>
+  <p class="lead">Replace the striped pair with swivels in a calm solid or subtle texture. The swivel lets you turn from TV to ocean to conversation; keep one woven/textural note for that easy beach feel.</p>
+
+  <div class="card pick">
+    <div class="badge">Top Pick</div>
+    <div class="brand">Serena &amp; Lily</div>
+    <h3><a href="https://www.serenaandlily.com/products/beach-house-swivel-chair/mBCHSSWS">Beach House Slim Arm Swivel Chair</a></h3>
+    <div class="specs">
+      <span class="spec">Swivel base</span>
+      <span class="spec">Performance fabric</span>
+      <span class="spec">Soft denim or natural</span>
+    </div>
+    <p class="why">Light, tailored, and easy to turn toward the view. A pair in a quiet denim-blue or natural performance fabric pulls the palette together without the busy stripes.</p>
+    <div class="price">Approx. $1,900 – $2,500 each</div>
+  </div>
+
+  <div class="card">
+    <div class="brand">Serena &amp; Lily</div>
+    <h3><a href="https://havenly.com/products/details/Aster-Swivel-Chair-Serena-and-Lily-154832806">Aster Swivel Chair</a></h3>
+    <div class="specs">
+      <span class="spec">Plush barrel back</span>
+      <span class="spec">Enveloping</span>
+      <span class="spec">Swivel base</span>
+    </div>
+    <p class="why">A cozier, more enveloping option if you want the chairs nearly as comfortable as the couches.</p>
+    <div class="price">Approx. $2,000 – $2,600 each</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">The Layout</span>Two facing sofas, view kept open</h2>
+  <p class="lead">Keep the seating floating off the walls on a large natural-fiber rug. Two deep sofas face each other, the warm-wood table centers the group, and two swivels take the open end facing the fireplace/TV — with clear paths to the ocean windows on either side.</p>
+  <svg class="diagram" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Furniture layout diagram">
+    <rect x="0" y="0" width="600" height="380" fill="#ffffff"/>
+    <!-- room -->
+    <rect x="30" y="24" width="540" height="332" fill="#f6f1e7" stroke="#cdbfa6" stroke-width="2"/>
+    <!-- ocean windows label top -->
+    <rect x="30" y="24" width="540" height="14" fill="#cdd9dd"/>
+    <text x="300" y="20" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="11" fill="#5b7693">OCEAN VIEW / WINDOWS</text>
+    <!-- fireplace + TV bottom -->
+    <rect x="225" y="342" width="150" height="14" fill="#d8cbb4"/>
+    <text x="300" y="374" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="11" fill="#4a5560">FIREPLACE &amp; TV</text>
+    <!-- rug -->
+    <rect x="120" y="80" width="360" height="220" rx="6" fill="#ece3d2" stroke="#cabd9f" stroke-width="1.5"/>
+    <text x="300" y="96" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="10" fill="#b0a07e">NATURAL-FIBER RUG ~9&#215;12</text>
+    <!-- left sofa -->
+    <rect x="92" y="120" width="40" height="150" rx="8" fill="#cabd9f" stroke="#b0a07e"/>
+    <text x="112" y="200" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="10" fill="#3d5670" transform="rotate(-90 112 200)">DEEP SOFA</text>
+    <!-- right sofa -->
+    <rect x="468" y="120" width="40" height="150" rx="8" fill="#cabd9f" stroke="#b0a07e"/>
+    <text x="488" y="200" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="10" fill="#3d5670" transform="rotate(90 488 200)">DEEP SOFA</text>
+    <!-- cocktail table -->
+    <rect x="255" y="160" width="90" height="78" rx="6" fill="#b08968" stroke="#8a6a4f"/>
+    <text x="300" y="203" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="9" fill="#fff">WOOD TABLE</text>
+    <!-- swivel chairs near fireplace end -->
+    <circle cx="245" cy="305" r="26" fill="#5b7693"/>
+    <text x="245" y="308" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="9" fill="#fff">SWIVEL</text>
+    <circle cx="355" cy="305" r="26" fill="#5b7693"/>
+    <text x="355" y="308" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="9" fill="#fff">SWIVEL</text>
+  </svg>
+</section>
+
+<section>
+  <h2><span class="num">Living With Two Berners</span>Durability checklist</h2>
+  <ul class="clean">
+    <li><b>Performance fabric everywhere</b> — Crypton, Perennials, or Sunbrella-blend weaves shrug off paws, drool, and the occasional spill.</li>
+    <li><b>Slipcovers on the sofas</b> — covers come off to launder; nothing beats this for heavy shedders.</li>
+    <li><b>Oatmeal/flax over solid gray</b> — warmer in the light <i>and</i> better at hiding tri-color hair than cool gray.</li>
+    <li><b>Warm wood or upholstered table</b> — no sharp marble corners at Berner-tail height.</li>
+    <li><b>Natural-fiber rug (wool/jute blend)</b> — durable, hides sand, and easy to spot-clean.</li>
+    <li><b>Tight-weave fabrics, not loose loops</b> — claws won&rsquo;t snag or pull.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">Budget Summary</span>Recommended configuration</h2>
+  <p class="lead">Estimated ranges for the top-pick path (two deep slipcovered sofas, warm-wood cocktail table, two swivel chairs). Prices are approximate — confirm current pricing and performance-fabric upgrades at order.</p>
+  <table>
+    <thead>
+      <tr><th>Piece</th><th>Recommendation</th><th>Qty</th><th class="r">Est. Range</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sofas</td><td>S&amp;L Sundial Luxury Depth, slipcovered</td><td>2</td><td class="r">$6,800 – $9,200</td></tr>
+      <tr><td>Cocktail table</td><td>S&amp;L Dockside w/ 4 ottomans</td><td>1</td><td class="r">$2,000 – $2,900</td></tr>
+      <tr><td>Swivel chairs</td><td>S&amp;L Beach House Slim Arm</td><td>2</td><td class="r">$3,800 – $5,000</td></tr>
+      <tr><td>Rug (optional)</td><td>Natural-fiber wool/jute ~9&times;12</td><td>1</td><td class="r">$1,500 – $3,500</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">Estimated total (core 3 categories)</td><td class="r">$12,600 – $17,100</td></tr>
+    </tfoot>
+  </table>
+  <div class="note">Want the ultimate sink-in upgrade? Swapping the two Sundials for <b>RH Cloud (34&Prime;)</b> sofas moves the sofa line to roughly $12,000–$24,000 and the project total upward accordingly.</div>
+</section>
+
+<section>
+  <h2><span class="num">Shopping List</span>Quick links</h2>
+  <ul class="clean">
+    <li><b>Sofa —</b> <a href="https://www.serenaandlily.com/products/sundial-luxury-depth-sofa/785120">S&amp;L Sundial Luxury Depth (slipcovered)</a></li>
+    <li><b>Sofa (softest) —</b> <a href="https://www.serenaandlily.com/products/haven-sofa/1312659">S&amp;L Haven</a></li>
+    <li><b>Sofa (deepest) —</b> <a href="https://rh.com/us/en/cloud-sofa">RH Cloud</a></li>
+    <li><b>Cocktail table —</b> <a href="https://www.serenaandlily.com/category/living-furniture-side-coffee">S&amp;L Dockside w/ ottomans</a></li>
+    <li><b>Cocktail table (alt) —</b> <a href="https://www.arhaus.com/products/ubud-coffee-table">Arhaus Ubud teak</a></li>
+    <li><b>Swivel chair —</b> <a href="https://www.serenaandlily.com/products/beach-house-swivel-chair/mBCHSSWS">S&amp;L Beach House Slim Arm</a></li>
+    <li><b>Swivel chair (plush) —</b> <a href="https://havenly.com/products/details/Aster-Swivel-Chair-Serena-and-Lily-154832806">S&amp;L Aster</a></li>
+  </ul>
+</section>
+
+</div>
+
+<footer>
+  Coastal-classic family room lookbook &nbsp;·&nbsp; Prepared June 2026<br>
+  Prices are estimates — confirm current pricing, dimensions, and performance-fabric options with each retailer at time of order.
+</footer>
+
+</body>
+</html>
